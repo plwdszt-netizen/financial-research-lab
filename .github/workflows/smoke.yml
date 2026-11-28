@@ -11,3 +11,5 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 tests/smoke.py
+      - name: Probe public index sources
+        run: python3 tests/network_probe.py
