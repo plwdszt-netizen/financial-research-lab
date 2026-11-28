@@ -1,9 +1,6 @@
 name: Educational research smoke test
 on:
-  push:
-    paths:
-      - 'tests/smoke.py'
-      - '.github/workflows/smoke.yml'
+  pull_request:
   workflow_dispatch:
 permissions:
   contents: read
