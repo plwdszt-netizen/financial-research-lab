@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d141b">
+  <title>个人 AI 金融研究实验室</title>
+  <link rel="stylesheet" href="lab.css">
+  <script src="lab.js" defer></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="head-inner">
+      <a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span> 金融研究实验室 <small>V1.0</small></a>
+      <nav aria-label="研究导航"><a href="#market">市场</a><a href="#historical">回测</a><a href="#risk">风险</a><a href="#data">数据</a></nav>
+    </div>
+  </header>
+  <main id="top">
+    <section class="intro">
+      <div class="eyebrow"><span></span> 历史数据研究</div>
+      <h1>2024 年 A 股宽基指数</h1>
+      <p>比较三条指数的价格路径，观察收益、回撤与交易成本如何影响虚拟组合。</p>
+      <div class="context"><span>2023-12-29 至 2024-12-31</span><span>教育研究 · 历史快照</span></div>
+    </section>
+    <p id="status" role="status">正在读取已验证的历史报告…</p>
+    <div id="research" hidden>
+      <section id="market" class="panel market">
+        <div class="section-head"><div><h2>市场概览</h2><p id="coverage"></p></div>
+          <label class="filter">指数 <select id="index-select" aria-label="选择指数"></select></label></div>
+        <div id="metrics" class="metrics"></div>
+        <div class="chart">
+          <div class="chart-head"><h3>月末相对指数</h3><span>基准日 = 100</span></div>
+          <canvas id="path" role="img"></canvas>
+          <details><summary>查看各月数据</summary>
+            <div class="table-scroll"><table><thead><tr><th scope="col">收盘日期</th><th scope="col">相对指数</th></tr></thead><tbody id="months"></tbody></table></div>
+          </details>
+        </div>
+      </section>
+      <div class="secondary">
+        <section id="historical" class="panel">
+          <h2>历史回测与虚拟组合</h2>
+          <p>以 20 万元虚拟本金在基准日等权建仓。对照固定持有与每月首个交易日收盘再平衡，成本按买卖绝对变动额计算。</p>
+          <div class="table-scroll"><table><thead><tr><th scope="col">情景</th><th scope="col">期末净值</th><th scope="col">最大回撤</th></tr></thead><tbody id="portfolio"></tbody></table></div>
+          <p class="note">按指数收盘点位模拟。未计分红、滑点、初始建仓及退出成本，指数之间可能存在成分重叠。</p>
+        </section>
+        <section id="risk" class="panel">
+          <h2>回撤压力测试</h2>
+          <p>从峰值下跌后，计算回到原峰值所需的涨幅。</p>
+          <div class="slider-caption"><label for="loss">假设回撤</label><output id="loss-label" for="loss"></output></div>
+          <input id="loss" type="range" min="1" max="95" value="25">
+          <div class="recovery"><span>回本所需涨幅</span><strong id="recovery"></strong></div>
+          <p class="note">分母会随亏损缩小。回撤 50% 后需要上涨 100% 才能恢复。</p>
+        </section>
+      </div>
+      <div class="secondary">
+        <section class="panel">
+          <h2>研究假设</h2>
+          <p>月度再平衡是否改善这段历史中的最大回撤？</p>
+          <p id="hypothesis"></p>
+          <p class="note">反向检验需使用其他年份和成本口径，尤其要覆盖趋势平稳与急跌反弹两类市场。单年差异无法估计未来表现。</p>
+        </section>
+        <section id="data" class="panel">
+          <h2>金融数据与核验</h2>
+          <p>腾讯财经与东方财富逐日比较收盘价，容许差为 0.01 点。交易日历按沪深交易所公告核对。</p>
+          <ul id="sources"></ul>
+          <details><summary>查看数据来源与校验值</summary><ul id="provenance"></ul></details>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer>个人 AI 金融研究实验室 <span>固定历史样本 · 价格指数口径</span></footer>
+</body>
+</html>
