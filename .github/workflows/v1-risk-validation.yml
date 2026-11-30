@@ -1,0 +1,15 @@
+name: V1 educational risk validation
+on:
+  pull_request:
+    paths:
+      - 'v1_validation/**'
+      - '.github/workflows/v1-risk-validation.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s v1_validation -v
